@@ -1,0 +1,343 @@
+// GitHub Pages Ready React Component
+// Инструкция запуска:
+// 1. Создай проект через Vite:
+//    npm create vite@latest skat-site -- --template react
+// 2. Перейди в папку:
+//    cd skat-site
+// 3. Установи Tailwind:
+//    npm install -D tailwindcss postcss autoprefixer
+//    npx tailwindcss init -p
+// 4. Установи зависимости:
+//    npm install
+// 5. Вставь этот код в App.jsx
+// 6. Для GitHub Pages установи gh-pages:
+//    npm install gh-pages --save-dev
+// 7. Добавь в package.json:
+//    "homepage": "https://ТВОЙ-USERNAME.github.io/skat-site"
+// 8. Добавь scripts:
+//    "predeploy": "npm run build",
+//    "deploy": "gh-pages -d dist"
+// 9. Опубликуй:
+//    npm run deploy
+//
+// Tailwind config:
+// content: ["./index.html", "./src/**/*.{js,ts,jsx,tsx}"]
+//
+// В src/index.css вставь:
+// @tailwind base;
+// @tailwind components;
+// @tailwind utilities;
+
+export default function SkatTechnologyWebsite() {
+  return (
+    <div className="min-h-screen bg-[#f5f7ff] text-[#1f2a44] font-sans">
+      {/* Header */}
+      <header className="w-full bg-white border-b border-gray-200 sticky top-0 z-50">
+        <div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+          <div className="flex items-center gap-3">
+            <div className="w-12 h-12 rounded-full bg-[#0d1f8f] flex items-center justify-center text-white font-bold text-xl">
+              S
+            </div>
+            <div>
+              <h1 className="font-bold text-xl tracking-wide text-[#0d1f8f]">СКАТ</h1>
+              <p className="text-xs uppercase tracking-[3px] text-gray-500">Технологии</p>
+            </div>
+          </div>
+
+          <nav className="hidden md:flex items-center gap-8 text-sm font-medium">
+            <a href="#catalog" className="hover:text-[#233bdb] transition">Каталог</a>
+            <a href="#about" className="hover:text-[#233bdb] transition">О компании</a>
+            <a href="#delivery" className="hover:text-[#233bdb] transition">Доставка</a>
+            <a href="#payment" className="hover:text-[#233bdb] transition">Оплата</a>
+            <a href="#contacts" className="hover:text-[#233bdb] transition">Контакты</a>
+          </nav>
+
+          <div className="text-right hidden md:block">
+            <p className="font-bold text-[#0d1f8f]">8 800 555-66-55</p>
+            <button className="text-sm text-[#233bdb] hover:underline">
+              Обратный звонок
+            </button>
+          </div>
+        </div>
+      </header>
+
+      {/* Hero */}
+      <section className="bg-gradient-to-r from-[#081b88] to-[#132db9] overflow-hidden">
+        <div className="max-w-7xl mx-auto px-6 py-24 grid lg:grid-cols-2 gap-12 items-center">
+          <div className="text-white">
+            <h2 className="text-5xl font-bold leading-tight mb-6">
+              Электрооборудование
+              <br />
+              для профессионалов
+            </h2>
+
+            <p className="text-lg text-blue-100 mb-8 max-w-lg leading-relaxed">
+              Надежные поставки. Надежное качество.
+              Поддержка экспертов.
+            </p>
+
+            <button className="bg-white text-[#0d1f8f] px-8 py-4 rounded-xl font-semibold hover:scale-105 transition duration-300 shadow-xl">
+              Перейти в каталог
+            </button>
+          </div>
+
+          <div className="relative flex justify-center">
+            <div className="absolute w-[450px] h-[450px] bg-blue-400/20 rounded-full blur-3xl"></div>
+
+            <div className="relative flex items-end gap-6">
+              <div className="w-32 h-64 bg-white rounded-2xl shadow-2xl border border-gray-200"></div>
+              <div className="w-40 h-80 bg-gray-100 rounded-2xl shadow-2xl border border-gray-300"></div>
+              <div className="w-36 h-72 bg-white rounded-2xl shadow-2xl border border-gray-200"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Features */}
+      <section className="bg-white py-8 border-b border-gray-100">
+        <div className="max-w-7xl mx-auto px-6 grid md:grid-cols-4 gap-6">
+          {[
+            'Надежные поставки',
+            'Гарантия качества',
+            'Доставка по всей России',
+            'Профессиональная поддержка',
+          ].map((item, i) => (
+            <div
+              key={i}
+              className="flex items-center gap-4 p-4 rounded-2xl border border-gray-100 hover:shadow-md transition"
+            >
+              <div className="w-12 h-12 rounded-xl bg-[#eef2ff] flex items-center justify-center text-[#233bdb] font-bold">
+                ✓
+              </div>
+              <p className="font-medium text-sm">{item}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Catalog */}
+      <section id="catalog" className="py-20">
+        <div className="max-w-7xl mx-auto px-6">
+          <div className="flex items-center justify-between mb-10">
+            <h3 className="text-4xl font-bold">Каталог продукции</h3>
+            <button className="text-[#233bdb] font-semibold hover:underline">
+              Смотреть весь каталог
+            </button>
+          </div>
+
+          <div className="grid sm:grid-cols-2 lg:grid-cols-5 gap-6">
+            {[
+              'Автоматические выключатели',
+              'Устройства защиты',
+              'Распределительные щиты',
+              'Кабели и провода',
+              'Электроустановочные изделия',
+            ].map((item, i) => (
+              <div
+                key={i}
+                className="bg-white rounded-3xl border border-gray-100 p-6 hover:shadow-2xl transition duration-300 group"
+              >
+                <div className="h-40 rounded-2xl bg-[#f4f6ff] mb-6 flex items-center justify-center">
+                  <div className="w-20 h-28 bg-white rounded-xl shadow-lg border border-gray-200"></div>
+                </div>
+
+                <h4 className="font-semibold leading-snug group-hover:text-[#233bdb] transition">
+                  {item}
+                </h4>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* About */}
+      <section id="about" className="py-20 bg-white">
+        <div className="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-16 items-center">
+          <div>
+            <h3 className="text-4xl font-bold mb-8">О компании</h3>
+
+            <p className="text-gray-600 leading-relaxed mb-6 text-lg">
+              «Скат Технологии» — российский интернет-магазин
+              электрооборудования с 2006 года.
+            </p>
+
+            <p className="text-gray-600 leading-relaxed mb-10 text-lg">
+              Мы предлагаем широкий ассортимент профессионального
+              оборудования для электромонтажных работ,
+              промышленности и коммерческих объектов.
+            </p>
+
+            <div className="grid grid-cols-2 gap-6">
+              {[
+                'С 2006 года на рынке',
+                '10 000+ товаров',
+                'Поставки по всей РФ',
+                'ESSIMA собственный бренд',
+              ].map((item, i) => (
+                <div
+                  key={i}
+                  className="p-5 rounded-2xl border border-gray-100 bg-[#f9faff]"
+                >
+                  <p className="font-semibold">{item}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div>
+            <div className="rounded-[32px] overflow-hidden shadow-2xl h-[500px] bg-gradient-to-br from-[#132db9] to-[#091760] flex items-center justify-center">
+              <div className="text-center text-white px-10">
+                <div className="text-7xl font-bold mb-6">SKAT</div>
+                <p className="text-xl text-blue-100">
+                  Профессиональные решения
+                  <br />
+                  для электрооборудования
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Advantages */}
+      <section className="py-24 bg-gradient-to-r from-[#081b88] to-[#132db9] text-white relative overflow-hidden">
+        <div className="absolute inset-0 opacity-20 bg-[radial-gradient(circle_at_top_right,white,transparent_40%)]"></div>
+
+        <div className="max-w-7xl mx-auto px-6 relative z-10">
+          <h3 className="text-4xl font-bold mb-14">Почему выбирают нас</h3>
+
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+            {[
+              'Современный ассортимент',
+              'Честные цены и гибкие условия',
+              'Быстрая доставка по России',
+              'Поддержка на всех этапах',
+            ].map((item, i) => (
+              <div
+                key={i}
+                className="bg-white/10 backdrop-blur-lg border border-white/10 rounded-3xl p-8 hover:bg-white/15 transition"
+              >
+                <div className="w-14 h-14 rounded-2xl bg-white text-[#0d1f8f] flex items-center justify-center font-bold text-xl mb-6">
+                  ✓
+                </div>
+
+                <h4 className="font-semibold text-xl leading-snug">{item}</h4>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Product Card */}
+      <section className="py-24 bg-white">
+        <div className="max-w-7xl mx-auto px-6">
+          <div className="grid lg:grid-cols-2 gap-16 items-start">
+            <div className="bg-[#f7f8ff] rounded-[40px] p-12 flex justify-center items-center h-[550px]">
+              <div className="w-48 h-96 bg-white rounded-3xl shadow-2xl border border-gray-200"></div>
+            </div>
+
+            <div>
+              <h3 className="text-4xl font-bold leading-tight mb-6">
+                Автоматический выключатель
+                <br />
+                BA47-29 1P 16A (C) 4,5kA
+              </h3>
+
+              <p className="text-5xl font-bold text-[#132db9] mb-8">
+                120 ₽
+              </p>
+
+              <div className="flex gap-4 mb-10">
+                <button className="px-8 py-4 rounded-2xl bg-[#132db9] text-white font-semibold hover:scale-105 transition shadow-lg">
+                  В корзину
+                </button>
+
+                <button className="px-8 py-4 rounded-2xl border border-[#132db9] text-[#132db9] font-semibold hover:bg-[#132db9] hover:text-white transition">
+                  Быстрый заказ
+                </button>
+              </div>
+
+              <div className="space-y-4 text-gray-600 text-lg leading-relaxed">
+                <p>• Номинальный ток: 16 A</p>
+                <p>• Характеристика: C</p>
+                <p>• Отключающая способность: 4.5 kA</p>
+                <p>• Количество полюсов: 1P</p>
+                <p>• Номинальное напряжение: 230/400 В</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Contacts */}
+      <section id="contacts" className="py-24 bg-[#f6f8ff]">
+        <div className="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-16 items-center">
+          <div>
+            <h3 className="text-4xl font-bold mb-10">Контакты</h3>
+
+            <div className="space-y-8 text-lg">
+              <div>
+                <p className="text-gray-500 mb-2">Телефон</p>
+                <p className="font-bold text-2xl text-[#132db9]">
+                  8 800 555-66-55
+                </p>
+              </div>
+
+              <div>
+                <p className="text-gray-500 mb-2">Email</p>
+                <p className="font-semibold">info@skat-tech.ru</p>
+              </div>
+
+              <div>
+                <p className="text-gray-500 mb-2">Адрес</p>
+                <p className="font-semibold">
+                  123456, г. Москва,
+                  <br />
+                  ул. Электрозаводская, д. 24
+                </p>
+              </div>
+            </div>
+
+            <button className="mt-10 bg-[#132db9] text-white px-10 py-4 rounded-2xl font-semibold hover:scale-105 transition shadow-xl">
+              Обратный звонок
+            </button>
+          </div>
+
+          <div className="h-[500px] rounded-[40px] overflow-hidden shadow-2xl bg-white p-4">
+            <div className="w-full h-full rounded-[32px] bg-gradient-to-br from-[#dfe7ff] to-[#f8faff] flex items-center justify-center">
+              <div className="text-center">
+                <div className="w-24 h-24 bg-[#132db9] rounded-full mx-auto mb-6 flex items-center justify-center text-white text-3xl font-bold">
+                  📍
+                </div>
+                <h4 className="text-2xl font-bold text-[#132db9] mb-2">СКАТ</h4>
+                <p className="text-gray-500">Карта офиса компании</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="bg-[#07155e] text-white py-12">
+        <div className="max-w-7xl mx-auto px-6 flex flex-col lg:flex-row items-center justify-between gap-8">
+          <div>
+            <h4 className="text-3xl font-bold mb-2">СКАТ</h4>
+            <p className="text-blue-200">© 2006–2026 Скат Технологии</p>
+          </div>
+
+          <div className="flex gap-8 text-blue-100 text-sm">
+            <a href="#catalog" className="hover:text-white transition">Каталог</a>
+            <a href="#about" className="hover:text-white transition">О компании</a>
+            <a href="#delivery" className="hover:text-white transition">Доставка и оплата</a>
+            <a href="#contacts" className="hover:text-white transition">Контакты</a>
+          </div>
+
+          <div className="text-right">
+            <p className="font-bold text-xl">8 800 555-66-55</p>
+            <p className="text-blue-200">info@skat-tech.ru</p>
+          </div>
+        </div>
+      </footer>
+    </div>
+  );
+}
